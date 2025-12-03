@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>NutriFit Guardian</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>NutriFit Guardian</h1>
+  <form id="healthForm">
+    <input type="number" name="age" placeholder="Age (years)" required>
+    <input type="number" name="height_cm" placeholder="Height (cm)" required>
+    <input type="number" name="weight_kg" placeholder="Weight (kg)" required>
+    <select name="activity_level">
+      <option value="1">Low</option>
+      <option value="2" selected>Medium</option>
+      <option value="3">High</option>
+    </select>
+    <input type="text" name="diet_pref" placeholder="Diet preference (veg, non-veg...)">
+    <button type="submit">Check my status</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
