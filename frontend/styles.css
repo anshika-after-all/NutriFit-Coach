@@ -1,0 +1,129 @@
+/* ---------- RESET ---------- */
+* {
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #dbeafe, #eff6ff);
+    font-family: "Segoe UI", sans-serif;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  
+  /* ---------- MAIN CONTAINER ---------- */
+  .container {
+    width: 100%;
+    max-width: 430px;
+    background: #ffffff;
+    margin: 40px 20px;
+    padding: 28px 24px;
+    border-radius: 18px;
+    box-shadow: 0px 8px 22px rgba(0,0,0,0.08);
+  }
+  
+  /* ---------- TITLE ---------- */
+  h1 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 18px;
+    font-weight: 700;
+    color: #1e293b;
+  }
+  
+  /* ---------- FORM ---------- */
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .input-group {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #334155;
+  }
+  
+  /* Inputs and Select Styling */
+  input,
+  select {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1.5px solid #cbd5e1;
+    font-size: 14px;
+    background: #f8fafc;
+    transition: 0.2s ease;
+  }
+  
+  input:focus,
+  select:focus {
+    outline: none;
+    border-color: #3b82f6;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+  }
+  
+  /* ---------- BUTTON ---------- */
+  button {
+    margin-top: 10px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  
+  button:hover {
+    background: #1e40af;
+    transform: translateY(-2px);
+  }
+  
+  /* ---------- RESULT BOX ---------- */
+  #result {
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 10px;
+    background: #f0f9ff;
+    border: 2px solid #bae6fd;
+    color: #0c4a6e;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  
+  #result.show {
+    display: block;
+  }
+  
+  /* ---------- DISCLAIMER ---------- */
+  .disclaimer {
+    margin-top: 20px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #fff7d6;
+    border-left: 4px solid #f59e0b;
+    color: #92400e;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 480px) {
+    .container {
+      margin: 20px;
+    }
+    h1 {
+      font-size: 24px;
+    }
+  }
+  

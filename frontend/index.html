@@ -1,25 +1,59 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>NutriFit Guardian</title>
+  <title>NutriFit Coach</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <h1>NutriFit Guardian</h1>
-  <form id="healthForm">
-    <input type="number" name="age" placeholder="Age (years)" required>
-    <input type="number" name="height_cm" placeholder="Height (cm)" required>
-    <input type="number" name="weight_kg" placeholder="Weight (kg)" required>
-    <select name="activity_level">
-      <option value="1">Low</option>
-      <option value="2" selected>Medium</option>
-      <option value="3">High</option>
-    </select>
-    <input type="text" name="diet_pref" placeholder="Diet preference (veg, non-veg...)">
-    <button type="submit">Check my status</button>
-  </form>
 
-  <div id="result"></div>
+<body>
+
+  <div class="container">
+    <h1>NutriFit Coach</h1>
+
+    <form id="healthForm">
+
+      <div class="input-group">
+        <label>Age (years)</label>
+        <input type="number" name="age" placeholder="Enter your age" required>
+      </div>
+
+      <div class="input-group">
+        <label>Height (cm)</label>
+        <input type="number" name="height_cm" placeholder="Enter height in cm" required>
+      </div>
+
+      <div class="input-group">
+        <label>Weight (kg)</label>
+        <input type="number" name="weight_kg" placeholder="Enter weight in kg" required>
+      </div>
+
+      <div class="input-group">
+        <label>Activity Level</label>
+        <select name="activity_level">
+          <option value="1">Low</option>
+          <option value="2" selected>Medium</option>
+          <option value="3">High</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>Diet Preference</label>
+        <input type="text" name="diet_pref" placeholder="veg / non-veg / vegan">
+      </div>
+
+      <button type="submit">Check My Status</button>
+    </form>
+
+    <!-- RESULT SECTION -->
+    <div id="result"></div>
+
+    <!-- DISCLAIMER SECTION -->
+    <div class="disclaimer">
+      <strong>⚠️ Medical Disclaimer</strong>
+      This tool provides educational guidance only and should not be used as a substitute for professional medical advice.
+    </div>
+
+  </div>
 
   <script src="main.js"></script>
 </body>
