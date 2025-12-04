@@ -1,5 +1,5 @@
 # backend/memory/session_store.py
-from typing import Dict, Any
+from typing import Dict, Any, List
 import uuid
 
 class SessionStore:
@@ -18,3 +18,9 @@ class SessionStore:
         if sid not in self.sessions:
             self.sessions[sid] = {}
         self.sessions[sid][key] = value
+    
+    def append_history(self, sid: str, user_msg: str, assistant_msg: str) -> None:
+        if sid not in self.sessions:
+            self.create_session()
+        hist: List[Dict[str, str]] = self.sessions[sid].setdefault("history", [])
+        hist.append({"user": user_msg, "assistant": assistant_msg})

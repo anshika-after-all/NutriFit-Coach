@@ -67,3 +67,51 @@ form.addEventListener("submit", async (e) => {
     console.error(err);
   }
 });
+
+// ---------- GEMINI HEALTH CHAT ----------
+
+const chatForm = document.getElementById("chatForm");
+const chatAnswerBox = document.getElementById("chatAnswer");
+
+if (chatForm) {
+  chatForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const questionInput = document.getElementById("chatQuestion");
+    const question = questionInput.value.trim();
+    if (!question) return;
+
+    chatAnswerBox.innerHTML = "<p>Thinking...</p>";
+
+    try {
+      const res = await fetch("http://127.0.0.1:8000/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question,
+          session_id: currentSessionId, // reuse the same session if available
+        }),
+      });
+
+      const data = await res.json();
+
+      if (data.session_id) {
+        currentSessionId = data.session_id;
+      }
+
+      chatAnswerBox.innerHTML = `
+        <div class="box">
+          <h3>🤖 NutriFit AI says:</h3>
+          <p>${data.answer.replace(/\n/g, "<br>")}</p>
+          <p style="margin-top:8px; font-size:12px; color:#6b7280;">
+            ${data.disclaimer}
+          </p>
+        </div>
+      `;
+    } catch (err) {
+      console.error(err);
+      chatAnswerBox.innerHTML = `<p style="color:red;">Error contacting AI coach.</p>`;
+    }
+  });
+}
+

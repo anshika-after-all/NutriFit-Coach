@@ -2,7 +2,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-
+from backend.agents.chat_agent import ask_health_ai 
 from backend.memory.session_store import SessionStore
 from backend.agents.intake_agent import intake_agent
 from backend.agents.risk_agent import risk_agent
@@ -26,6 +26,11 @@ class HealthInput(BaseModel):
     weight_kg: float
     activity_level: int = 2
     diet_pref: str = "no preference"
+    session_id: str | None = None
+
+
+class ChatInput(BaseModel):
+    question: str
     session_id: str | None = None
 
 
@@ -81,4 +86,33 @@ def assess_health(data: HealthInput):
         "diet_plan": plans["diet_plan"],
         "workout_plan": plans["workout_plan"],
         "disclaimer": "This tool is for educational purposes only and not a substitute for professional medical advice."
+    }
+
+
+# -----------------------------
+# CHAT ENDPOINT (FIXED INDENTATION)
+# -----------------------------
+@app.post("/chat")
+def chat_with_gemini(data: ChatInput):
+    # Ensure session exists
+    sid = data.session_id or session_store.create_session()
+    session_data = session_store.get(sid)
+
+    # Ask Gemini
+    answer = ask_health_ai(
+        question=data.question,
+        session_data=session_data
+    )
+
+    # Save chat history
+    session_store.append_history(
+        sid,
+        user_msg=data.question,
+        assistant_msg=answer
+    )
+
+    return {
+        "session_id": sid,
+        "answer": answer,
+        "disclaimer": "This AI coach provides general wellness guidance only and is not a substitute for professional medical advice or diagnosis."
     }
