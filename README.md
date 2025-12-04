@@ -109,7 +109,6 @@ healthadvisor/
 │   │   ├── coach_agent.py
 │   │   ├── intake_agent.py
 │   │   ├── risk_agent.py
-│   │   └── summary_agent.py
 │   │
 │   ├── evaluation/
 │   │   └── eval_scripts.py
